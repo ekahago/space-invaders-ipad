@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1c">
+  <title>Space Shooter · Äventyrstest</title>
+  <link rel="stylesheet" href="styles.css?v=3.3.0">
+  <script src="audio.js?v=3.3.0" defer></script>
+  <script src="rendering.js?v=3.3.0" defer></script>
+  <script src="game.js?v=3.3.0" defer></script>
+</head>
+<body>
+<main>
+  <header class="masthead"><div><span class="eyebrow">ÄVENTYRSLÄGE / TEST 01</span><h1>SPACE<span>SHOOTER</span></h1></div><div class="build-info"><span class="release-badge" data-release-version>v3.3.0</span><span class="system-status"><i></i> TESTVERSION</span></div></header>
+  <nav class="test-banner" aria-label="Spelversion"><span>ÄVENTYRSTEST · TRE FIENDER · EN BOSS</span><a href="../">Till klassiska spelet ↗</a></nav>
+  <section class="hud" aria-label="Spelstatus">
+    <div><span>POÄNG</span><strong id="scoreValue">000000</strong></div>
+    <div><span>REKORD</span><strong id="bestValue">000000</strong></div>
+    <div><span>VÅG</span><strong id="waveValue">01</strong></div>
+    <div><span>LIV</span><strong id="livesValue">♥ ♥ ♥</strong></div>
+    <div><span>VAPEN</span><strong id="powerValue">I</strong></div>
+  </section>
+  <div class="mission-status"><span id="missionValue">SEKTOR 1 · ORBIT</span><span id="buffValue">Fånga bonusar för nya vapen</span></div>
+  <section class="enemy-guide" aria-label="Lär känna fienderna">
+    <span><b class="scout">◆ SPANARE</b> Snabb · 1 träff</span>
+    <span><b class="armor">▣ PANSAR</b> Tålig · 3 träffar</span>
+    <span><b class="raider">▼ ANFALLARE</b> Varnar före dyk</span>
+  </section>
+  <div class="board">
+    <canvas id="gameCanvas" width="800" height="600" aria-label="Spelyta för Space Shooter">Din webbläsare behöver stöd för canvas.</canvas>
+    <div id="overlay" class="overlay">
+      <span class="eyebrow">ÄVENTYRET BÖRJAR HÄR</span>
+      <div class="mission-icon" aria-hidden="true">✦</div>
+      <h2 id="message" role="status">Redo för något nytt?</h2>
+      <p id="overlaySubtitle">Håll linjen. Stoppa invasionen.</p>
+      <div id="results" class="results" hidden aria-label="Resultat">
+        <div><span>POÄNG</span><strong id="resultScore">0</strong></div><div><span>REKORD</span><strong id="resultBest">0</strong></div>
+        <div><span>NÅDD VÅG</span><strong id="resultWave">1</strong></div><div><span>BESEGRADE FIENDER</span><strong id="resultKills">0</strong></div>
+        <div><span>BOSSAR</span><strong id="resultBosses">0</strong></div><div><span>FÅNGADE BONUSAR</span><strong id="resultBonuses">0</strong></div>
+      </div>
+      <button id="playButton" class="primary">Starta spel <span aria-hidden="true">↗</span></button>
+      <span class="overlay-note">3 LIV · FÅNGA D & S · BOSS PÅ VÅG 5</span>
+    </div>
+    <span class="board-corner" aria-hidden="true">SEKTOR 7G / LIVE</span>
+  </div>
+  <div class="controls" aria-label="Spelkontroller">
+    <div class="movement"><button id="leftButton" aria-label="Flytta vänster">◀</button><button id="rightButton" aria-label="Flytta höger">▶</button></div>
+    <span class="control-label">FLYG SÄKERT.<br>SIKTA HÖGT.</span>
+    <div class="attack-controls"><button id="fireButton"><span aria-hidden="true">⌖</span> Skjut</button></div>
+  </div>
+  <section class="settings" aria-label="Spelinställningar">
+    <div class="settings-heading"><span class="eyebrow">KONTROLLPANEL</span><span>PAUS / LJUD</span></div>
+    <div class="toolbar">
+      <button id="pauseButton" disabled>Paus</button>
+      <button id="restartButton">Nytt spel · våg 1</button>
+      <button id="bossPracticeButton">Öva boss</button>
+      <button id="soundButton" aria-pressed="true">Ljudeffekter: på</button>
+      <select id="musicSelect" aria-label="Musikspår"><option value="1">Musik 1 · Orbit</option><option value="2">Musik 2 · Puls</option><option value="3">Musik 3 · Nova</option><option value="4">Musik 4 · Signal</option></select>
+      <button id="musicButton" aria-pressed="false">Musik: av</button>
+    </div>
+    <p class="bonus-guide"><b>D</b> Dubbelkanon i 12 sekunder · <b>S</b> Skyddsbubbla i högst 15 sekunder, tar en träff.<br>Bonusar faller efter var fjärde besegrad fiende och aktiveras när du fångar dem. Samma bonus fyller på tiden. En förlorad sköld behåller dubbelkanonen; ett förlorat liv tar bort den.</p>
+    <p class="help">Våg 1–4: formation, sicksack, två flottor och överlevnad. Våg 5: Väktaren med två anfallsfaser. Gula linjer varnar före bossens skott. Anfallare visar ! innan de dyker mot dig.<br>Dator: ← → eller A/D · Mellanslag: skjut · P/Esc: paus.<br>iPad: håll pilarna och Skjut samtidigt. Öva boss hoppar direkt till bossen, med eget träningsresultat utan att ändra rekordet.</p>
+    <p id="audioStatus" role="status"></p>
+  </section>
+  <footer>BYGGT FÖR IPAD & DATOR <span><span data-release-version>v3.3.0</span> · <time data-release-time datetime="2026-12-27T13:47:55+01:00">2026-12-27 13:47 CET</time></span></footer>
+</main>
+</body>
+</html>
