@@ -4,6 +4,10 @@ Ett spel för iPad och dator, byggt med HTML, CSS, JavaScript och Canvas utan by
 
 **Spela version 3.2.4:** https://ekahago.github.io/space-invaders-ipad/
 
+**Nytt separat äventyrstest v3.3.0:** https://ekahago.github.io/space-invaders-ipad/playtest4/
+
+Tre tydliga fienderoller, boss med förvarnade anfall och två tillfälliga uppgraderingar. Knappen **Öva boss** går direkt till bossträning. [Läs testets spelregler](playtest4/README.md). Originalspelet ovan är fortsatt v3.2.4.
+
 Tidigare tester (behållna):
 - Test 1, nya formationer och hastighet: https://ekahago.github.io/space-invaders-ipad/playtest/
 - Test 2, vapenförråd och nya vapen: https://ekahago.github.io/space-invaders-ipad/playtest2/
